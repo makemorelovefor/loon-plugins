@@ -1,0 +1,11 @@
+# loon-plugins
+
+makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
+
+## 插件列表
+
+| 插件 | 说明 | 订阅地址 |
+| --- | --- | --- |
+| 虎扑开屏不白屏 | goblin 开屏广告 mock 空广告，避免 REJECT 干等 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/hupu-splash.plugin |
+
+在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
