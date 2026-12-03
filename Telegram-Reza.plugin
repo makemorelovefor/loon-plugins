@@ -1,5 +1,5 @@
 #!name=Telegram重定向 (Reza)
-#!desc=将 t.me / telegram.me / telegram.dog 链接 302 跳转到 Reza 打开（argument=rg 指定 Reza，可改 tg/sg/turrit/ime/ng/lingo）
+#!desc=将 t.me / telegram.me / telegram.dog 链接 302 跳转到 Reza 打开
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Telegram.png
 #!author=custom
 #!homepage=https://github.com/Reukix/ukix
