@@ -1,5 +1,5 @@
-#!name=虎扑开屏不白屏
-#!desc=goblin 开屏广告 mock 空广告，避免 REJECT 干等
+#!name=虎扑
+#!desc=去虎扑开屏广告 mock 空广告，避免 REJECT 干等
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/HUPU.png
 #!author=makemorelovefor
 
