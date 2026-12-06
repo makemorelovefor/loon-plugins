@@ -8,5 +8,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | --- | --- | --- |
 | 虎扑 | 去除虎扑开屏广告 mock 空广告，避免 REJECT 干等 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Hupu.plugin |
 | Telegram重定向 (Reza) | 将 t.me / telegram.me / telegram.dog 链接 302 跳转到 Reza 打开 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Telegram-Reza.plugin |
+| 波点音乐 | 会员调试 + 去广告 + 下载歌曲 + 付费专辑解锁 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/BodianMusic.plugin |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
