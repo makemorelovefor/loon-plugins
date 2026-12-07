@@ -10,7 +10,7 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | Telegram重定向 (Reza) | 将 t.me / telegram.me / telegram.dog 链接 302 跳转到 Reza 打开 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Telegram-Reza.plugin |
 | 波点音乐 | 会员调试 + 去广告 + 下载歌曲 + 付费专辑解锁 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/BodianMusic.plugin |
 | Muse 全家桶 | Meta 全家桶规则集：Facebook、Instagram、Messenger、WhatsApp、Threads、Meta AI、Muse、Oculus 等流量走代理 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Muse.plugin |
-| 京东精简版 | 去京东/京东外卖广告与多余楼层，商品页去红包黄条与直播讲解（JDPure 的 Loon 适配版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/JDPure.plugin |
+| 京东精简版 | 去京东/京东外卖广告与多余楼层，商品页去红包黄条与直播讲解（作者 v19 原生 Loon 版为底，改新语法，加图标与直播讲解规则；脚本 v18 自托管，与上游字节一致） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/JDPure.plugin |
 | Spotify Premium | 会员配置解锁、首页与播放页去广告、歌词补全与双语翻译（Reukix Surge 模块的 Loon 适配版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/SpotifyPremium.plugin |
 | 招商银行 | 去招商银行开屏与首页横幅广告（fmz200/wool_scripts 掌上生活/招商银行拆分版之一，图标换成 App Store 官方图标） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/ChinaMerchantsBank.lpx |
 | Skip Proxy And Real-IP Lists | 跳过部分应用的代理检测（mieqq 插件，Tartarus2014 版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/skip-proxy.lpx |
