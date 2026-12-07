@@ -13,5 +13,7 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | 京东精简版 | 去京东/京东外卖广告与多余楼层，商品页去红包黄条与直播讲解（JDPure 的 Loon 适配版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/JDPure.plugin |
 | Spotify Premium | 会员配置解锁、首页与播放页去广告、歌词补全与双语翻译（Reukix Surge 模块的 Loon 适配版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/SpotifyPremium.plugin |
 | 招商银行 | 去招商银行开屏与首页横幅广告（fmz200/wool_scripts 掌上生活/招商银行拆分版之一，图标换成 App Store 官方图标） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/ChinaMerchantsBank.lpx |
+| Skip Proxy And Real-IP Lists | 跳过部分应用的代理检测（mieqq 插件，Tartarus2014 版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/skip-proxy.lpx |
+| Fuck Telegram bad IPs | 将 Telegram 的垃圾 IP 转移到好的 IP 上 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/FKTG.lpx |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
