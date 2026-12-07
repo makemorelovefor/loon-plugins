@@ -1,0 +1,43 @@
+#!name=Spotify Premium
+#!desc=Reukix 的 Surge Spotify 模块（2026.12.02.1）的 Loon 适配版：会员配置解锁、首页与播放页去广告、歌词补全与双语翻译。歌词相关开关在插件页面调。原模块的 script-update-interval 已略去（Loon 随插件更新脚本）；Map Local 改用 reject(200) 实现。
+#!author=Reukix
+#!homepage=https://github.com/Reukix/ukix
+#!date=2026-12-07
+#!icon=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/spotify.png
+#!loon_version=3.5.1(983)
+
+[Argument]
+lyrics = switch,true,tag=歌词补全,desc=无官方歌词时从网易云 / LRCLIB 补全歌词（默认开）
+translate = switch,true,tag=歌词翻译,desc=歌词显示双语翻译（默认开）
+target_language = select,"zh-CN","zh-TW","en","ja","ko",zh-CN,tag=翻译目标语言,desc=歌词翻译的目标语言（默认简体中文）
+
+[Rule]
+# 阻断 QUIC，防止 Spotify 流量绕过 MITM
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+
+[Rewrite]
+# 配置接口去掉 if-none-match，防 304 缓存导致补丁不生效
+request if ${url} ~= /^https?:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$/ then request.header.del("if-none-match")
+# 屏蔽广告与埋点接口
+^https?://(spclient\.wg|.*-spclient)\.spotify\.com(:443)?/pendragon reject
+^https?://.*-spclient\.spotify\.com(:443)?/pam-view-service/ reject
+^https?://.*37i9dQZF1EYkqdzj48dyYq reject
+# gabo 埋点接收回空 200
+request if ${url} ~= /^https?:\/\/(?:.*-spclient\.spotify\.com(?::443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service/ then reject(200)
+
+[Script]
+# 首页去品牌广告
+response if ${url} ~= /^https?:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-home.js") with requires_body=true, binary_body_mode=true, max_size=2097152, timeout=5, tag="Spotify-home"
+# 搜索页去广告
+response if ${url} ~= /^https?:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-search.js") with requires_body=true, binary_body_mode=true, max_size=2097152, timeout=5, tag="Spotify-search"
+# 歌词（滚动页、歌词接口、元数据、播放设备状态共用同一脚本）
+response if ${url} ~= /^https?:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-lyrics.js", "Lyrics=${lyrics}&Translate=${translate}&TargetLanguage=${target_language}") with requires_body=true, binary_body_mode=true, max_size=2097152, timeout=8, tag="Spotify-lyrics-scroll"
+response if ${url} ~= /^https?:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-lyrics.js", "Lyrics=${lyrics}&Translate=${translate}&TargetLanguage=${target_language}") with requires_body=true, binary_body_mode=true, max_size=2097152, timeout=20, tag="Spotify-lyrics"
+response if ${url} ~= /^https?:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-lyrics.js", "Lyrics=${lyrics}&Translate=${translate}&TargetLanguage=${target_language}") with requires_body=true, binary_body_mode=true, max_size=2097152, timeout=5, tag="Spotify-lyrics-metadata"
+response if ${url} ~= /^https?:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-lyrics.js", "Lyrics=${lyrics}&Translate=${translate}&TargetLanguage=${target_language}") with requires_body=true, binary_body_mode=true, max_size=2097152, timeout=5, tag="Spotify-lyrics-playback"
+# 会员配置补丁（核心解锁）
+response if ${url} ~= /^https?:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-proto.js") with requires_body=true, binary_body_mode=true, max_size=2097152, timeout=5, tag="Spotify-proto"
+
+[Mitm]
+hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
