@@ -1,0 +1,21 @@
+#!name=招商银行
+#!desc=某些APP要清除缓存或者重新安装拦截广告才会生效！
+#!author=奶思
+#!homepage=https://github.com/fmz200/wool_scripts
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8b/05/c2/8b05c262-ea54-2a03-76b7-d65427174c07/AppIcon26-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg
+#!raw-url=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/ChinaMerchantsBank.lpx
+#!tg-channel=https://t.me/inaisi
+#!date=2026-11-11 21:17:23
+#############################################
+# 改动：#!icon 换成 App Store 官方招商银行图标（原作者图标为奶思通用 gif）；其余内容与 fmz200/wool_scripts 上游一致。
+
+
+[Rewrite]
+# 开屏广告
+request if ${url} ~= /^https?:\/\/webappcfg\.paas\.cmbchina\.com\/v\d\/func\/getmarketconfig/i then reject(200)
+# 首页横幅广告
+request if ${url} ~= /^https?:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic/i then reject_dict(200)
+
+
+[MITM]
+hostname = webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com
