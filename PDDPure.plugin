@@ -1,0 +1,66 @@
+#!name=拼多多去广告与界面精简
+#!desc=PDDPure v2（Hey-sayiwanna）的 Loon 适配版：去拼多多首页/底栏/个人中心广告与多余楼层，保留正常商品流。8 个开关在插件页面调。
+#!author=Hey-sayiwanna
+#!homepage=https://github.com/Hey-sayiwanna/Surge-Modules
+#!date=2026-12-07
+#!loon_version=3.5.1(983)
+
+[Argument]
+keep_chat = switch,true,tag=保留底栏聊天,desc=底栏保留「首页·聊天·个人中心」3 栏（默认开）；关=仅留「首页·个人中心」
+keep_cat_tab = switch,false,tag=保留底栏分类,desc=恢复底栏「分类」入口（默认关）
+clean_top_opts = select,2,1,0,type=number,tag=精简首页顶栏,desc=2=保留清爽文字分类（默认），1=仅留推荐，0=保持原样
+hide_icon_set = switch,true,tag=隐藏首页金刚区,desc=隐藏「限时秒杀·多多买菜·9块9特卖」等一整排营销图标（默认开）
+hide_banners = switch,true,tag=隐藏大促横幅与补贴栏,desc=去除「多多买菜」横卡、大促送券横幅、新人专区与搜索框预填广告词（默认开）
+keep_subsidy = switch,false,tag=保留百亿补贴入口,desc=保留首页「百亿补贴」卡片（默认关）
+clean_personal = switch,true,tag=精简个人中心,desc=去除省钱月卡横幅、娱乐栏与底部推荐瀑布流（默认开）
+clean_feed_ad = switch,true,tag=去除信息流广告,desc=仅剔除带广告角标的卡片，保留正常商品刷新与翻页（默认开）
+
+[Rule]
+# 阻断 QUIC 与 Titan 私有长连接 / WebSocket 隧道，强制回退标准 HTTPS
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,titan.pinduoduo.com,REJECT
+DOMAIN,titan-mt.pinduoduo.com,REJECT
+DOMAIN,titan.yangkeduo.com,REJECT
+DOMAIN,xg.pinduoduo.com,REJECT
+URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+\/ngrtt\/,REJECT
+# 拼多多私有 HTTPDNS 秒拒
+IP-CIDR,114.110.96.0/23,REJECT,no-resolve
+IP-CIDR,101.35.204.35/32,REJECT,no-resolve
+IP-CIDR,101.35.212.35/32,REJECT,no-resolve
+AND,((URL-REGEX,^http:\/\/(?:[0-9]+\.){3}[0-9]+(?:\/v?\d+)?\/d\d?\?),(USER-AGENT,*pinduoduo*)),REJECT
+AND,((URL-REGEX,^http:\/\/\[[0-9a-fA-F:]+\](?:\/v?\d+)?\/d\d?\?),(USER-AGENT,*pinduoduo*)),REJECT
+# 埋点、APM 性能日志与营销预推流
+DOMAIN,th.pinduoduo.com,REJECT
+DOMAIN,th-a.pinduoduo.com,REJECT
+DOMAIN,th-b.pinduoduo.com,REJECT
+DOMAIN,ta.pinduoduo.com,REJECT
+DOMAIN,ta-a.pinduoduo.com,REJECT
+DOMAIN,abtk.pinduoduo.com,REJECT
+DOMAIN,apm.pinduoduo.com,REJECT
+DOMAIN,apm-a.pinduoduo.com,REJECT
+DOMAIN,cdl-1.pddpic.com,REJECT
+DOMAIN,cdl-p2.pddpic.com,REJECT
+DOMAIN,cd-1.pddpic.com,REJECT
+# 核心接口与静态资源直连
+DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+DOMAIN-SUFFIX,pinduoduo.net,DIRECT
+DOMAIN-SUFFIX,yangkeduo.com,DIRECT
+DOMAIN-SUFFIX,pddpic.com,DIRECT
+DOMAIN-SUFFIX,pddugc.com,DIRECT
+
+[Rewrite]
+# 开屏广告、全屏弹窗、首页底部悬浮领券条与多多视频红点轮询秒空
+request if ${url} ~= /^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash(?:\?|$)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/growth\/nagato\/app\/index\/gather(?:\?|$)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/light\/live_tab\/query\/live_red_dot(?:\?|$)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/api\/(?:aquarius|flow)\/hungary\/(?:window\/)?global\// then reject_dict(200)
+request if ${url} ~= /^https?:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json)/ then reject_dict(200)
+# 搜索热词推广、聊天页商品推荐、个人中心/订单/收藏底部推荐瀑布流与评价催促弹窗秒空
+request if ${url} ~= /^https?:\/\/api\.(?:pinduoduo|yangkeduo)\.com\/(?:search_hotquery|api\/(?:zaire_biz\/chat\/resource\/get_list_data|caterham\/v\d+\/query\/(?:new_chat_group|personal|my_order_group|order_express_group|order_detail_group|likes)(?:_elder)?|aristotle\/(?:unrated_order_for_unreceived_tab|query_order_list_tabs_element)|engels\/(?:reviews\/require\/append|wait\/receive\/review)|brand-olay\/goods_detail\/bybt_guide|buffon\/nasus\/recommend|alexa\/goods\/back_up|phantom\/gbdbpdv\/extra|manufacturer\/cross\/shortcut\/list|dunkirk\/liveactivity\/push\/create\/url\/report))(?:\?|$)/ then reject_dict(200)
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/(?:alexa\/(?:homepage\/hub(?:\/[a-z0-9_]+)?|cells\/hub\/v\d+)|philo\/personal\/hub(?:\/[a-z0-9_]+)?|oak\/integration\/render|aristotle\/order_list_v\d+)|order\/|search(?:\?|$))|mobile\.yangkeduo\.com\/proxy\/api\/api\/express\/post\/waybill\/red_packet\/goods_list)(?:\?|$)/ then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/PDDPure.v2.loon.js", {${keep_chat}, ${keep_cat_tab}, ${clean_top_opts}, ${hide_icon_set}, ${hide_banners}, ${keep_subsidy}, ${clean_personal}, ${clean_feed_ad}}) with requires_body=true, timeout=8, tag="PDDPure"
+
+[Mitm]
+hostname = api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, m.pinduoduo.net
