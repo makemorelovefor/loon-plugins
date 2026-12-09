@@ -16,5 +16,9 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | Skip Proxy And Real-IP Lists | 跳过部分应用的代理检测（mieqq 插件，Tartarus2014 版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/skip-proxy.lpx |
 | Fuck Telegram bad IPs | 将 Telegram 的垃圾 IP 转移到好的 IP 上 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/FKTG.lpx |
 | 弹幕本地优先 | 本地网络直取爱优腾芒B弹幕，避开机房 IP 风控；无结果时可用自建 danmu_api 回源（脚本 danmu.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/danmu.lpx |
+| 航旅纵横去广告 | 精简首页、精简我的页面（脚本 umetrip.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/umetrip.plugin |
+| 得物去广告 | 去「我的」页、探索页、得物页、购买页等多处营销位与广告（脚本 Poizon.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/poizon.plugin |
+| 飞猪去广告 | 移除开屏广告、首页猜你喜欢、推广位、我的页营销位等（脚本 Fliggy.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/fliggy.plugin |
+| 淘宝导购流去广告 | 淘宝导购流去广告与精简，带开关参数（脚本 Taobao.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/taobaoguide.plugin |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
