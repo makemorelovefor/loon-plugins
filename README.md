@@ -15,5 +15,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | 招商银行 | 去招商银行开屏与首页横幅广告（fmz200/wool_scripts 掌上生活/招商银行拆分版之一，图标换成 App Store 官方图标） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/ChinaMerchantsBank.lpx |
 | Skip Proxy And Real-IP Lists | 跳过部分应用的代理检测（mieqq 插件，Tartarus2014 版） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/skip-proxy.lpx |
 | Fuck Telegram bad IPs | 将 Telegram 的垃圾 IP 转移到好的 IP 上 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/FKTG.lpx |
+| 弹幕本地优先 | 本地网络直取爱优腾芒B弹幕，避开机房 IP 风控；无结果时可用自建 danmu_api 回源 | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/danmu.lpx |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
