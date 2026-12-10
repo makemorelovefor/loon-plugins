@@ -19,6 +19,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | 航旅纵横去广告 | 精简首页、精简我的页面（脚本 umetrip.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/umetrip.plugin |
 | 得物去广告 | 去「我的」页、探索页、得物页、购买页等多处营销位与广告（脚本 Poizon.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/poizon.plugin |
 | 飞猪去广告 | 移除开屏广告、首页猜你喜欢、推广位、我的页营销位等（脚本 Fliggy.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/fliggy.plugin |
-| 淘宝导购流去广告 | 淘宝导购流去广告与精简，带开关参数（脚本 Taobao.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/taobaoguide.plugin |
+| 淘宝去广告 | 开屏/弹窗、首页金刚区、信息流、消息页 AI 助手、购物车、商详页、下单页、订单、收藏、闪购、菜鸟驿站去广告与精简，带开关参数（脚本 Taobao.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Taobao.plugin |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
