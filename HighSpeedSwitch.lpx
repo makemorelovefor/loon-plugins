@@ -1,10 +1,15 @@
 #!name = 高速开关
-#!desc = 一键切换 Telegram / AI 策略组到「高速」组，再点一次切回日常组。需配合含 Telegram、AI、高速 策略组的配置使用。
+#!desc = 在插件设置里选 Telegram / AI 走日常还是高速，1 分钟内自动生效；也可点下方 Generic 脚本立即切换。需配合含 Telegram、AI、高速 策略组的配置使用。
 #!author = makemorelovefor
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Loon.png
 #!tag = 功能增强
 
+[Argument]
+tg = select,"日常","高速",tag=Telegram 线路,desc=选高速后 Telegram 走 ENET/98K，1 分钟内生效
+ai = select,"日常","高速",tag=AI 线路,desc=选高速后 AI 走 ENET/98K，1 分钟内生效
+
 [Script]
+cron "* * * * *" then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/highspeed-switch.js", {${tg}, ${ai}}) with tag="高速开关定时应用", timeout=10
 generic then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/highspeed-switch.js", "telegram") with tag="Telegram 高速开关", img_url="paperplane.fill", timeout=10
 generic then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/highspeed-switch.js", "ai") with tag="AI 高速开关", img_url="sparkles", timeout=10
 generic then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/highspeed-switch.js", "both") with tag="TG+AI 高速开关", img_url="bolt.fill", timeout=10
