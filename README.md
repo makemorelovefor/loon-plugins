@@ -21,5 +21,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | 飞猪去广告 | 移除开屏广告、首页猜你喜欢、推广位、我的页营销位等（脚本 Fliggy.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/fliggy.plugin |
 | 淘宝去广告 | 移除开屏/弹窗广告、首页金刚区与信息流广告、消息页 AI 购物助手、搜索/商详/下单/订单页精简，带开关参数（脚本 Taobao.js、TaobaoBadge.js、TaobaoGlobal.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Taobao.plugin |
 | GitHub Private Access | 访问 GitHub 私有仓库 raw/gist 链接，可从私库下载资源（dcpengx 原版）；需在插件参数里填自己的用户名正则和 token | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/GitHubPrivateAccess.lpx |
+| 高速开关 | 一键切换 Telegram / AI 策略组到高速组，再点切回日常组（Generic 脚本按钮） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/HighSpeedSwitch.lpx |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。

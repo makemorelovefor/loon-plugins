@@ -1,0 +1,10 @@
+#!name = 高速开关
+#!desc = 一键切换 Telegram / AI 策略组到「高速」组，再点一次切回日常组。需配合含 Telegram、AI、高速 策略组的配置使用。
+#!author = makemorelovefor
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Loon.png
+#!tag = 功能增强
+
+[Script]
+generic then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/highspeed-switch.js", "telegram") with tag="Telegram 高速开关", img_url="paperplane.fill", timeout=10
+generic then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/highspeed-switch.js", "ai") with tag="AI 高速开关", img_url="sparkles", timeout=10
+generic then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/highspeed-switch.js", "both") with tag="TG+AI 高速开关", img_url="bolt.fill", timeout=10
