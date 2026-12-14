@@ -22,5 +22,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | 淘宝去广告 | 移除开屏/弹窗广告、首页金刚区与信息流广告、消息页 AI 购物助手、搜索/商详/下单/订单页精简，带开关参数（脚本 Taobao.js、TaobaoBadge.js、TaobaoGlobal.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Taobao.plugin |
 | GitHub Private Access | 访问 GitHub 私有仓库 raw/gist 链接，可从私库下载资源（dcpengx 原版）；需在插件参数里填自己的用户名正则和 token | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/GitHubPrivateAccess.lpx |
 | 高速开关 | 插件设置里选 Telegram/AI 日常或高速，1 分钟内自动生效（Generic 按钮可立即切换） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/HighSpeedSwitch.lpx |
+| YouTube | 去 YouTube App 广告（信息流/搜索/Shorts/播放器），可选后台播放、隐藏 Shorts、频道屏蔽、字幕翻译（devchristian1337 原版，脚本 youtube-request.min.js、youtube-response.min.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/YouTube.lpx |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
