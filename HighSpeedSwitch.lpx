@@ -3,6 +3,7 @@
 #!author = makemorelovefor
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Loon.png
 #!tag = 功能增强
+#!date = 2026-12-14
 
 [Argument]
 tg = select,"日常","高速",tag=Telegram 线路,desc=选高速后 Telegram 走 ENET/98K，1 分钟内生效

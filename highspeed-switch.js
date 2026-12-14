@@ -3,8 +3,8 @@
 // Cron 定时：$argument 为 {tg, ai} 对象，按插件设置里的选择应用（日常/高速）
 (function () {
   var groups = {
-    telegram: { group: "Telegram", daily: "（HK·JP·SG·KR）" },
-    ai: { group: "AI", daily: "（JP·SG·TW·US）" }
+    telegram: { group: "Telegram", daily: "（Telegram组）" },
+    ai: { group: "AI", daily: "（AI策略）" }
   };
   function apply(t, target) {
     var current = $config.getSelectedPolicy(t.group);
