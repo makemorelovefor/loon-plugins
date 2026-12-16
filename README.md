@@ -24,5 +24,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | 高速开关 | 插件设置里选 Telegram/AI 日常或高速，1 分钟内自动生效（Generic 按钮可立即切换） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/HighSpeedSwitch.lpx |
 | YouTube | 去 YouTube App 广告（信息流/搜索/Shorts/播放器），可选后台播放、隐藏 Shorts、频道屏蔽、字幕翻译（devchristian1337 原版，脚本 youtube-request.min.js、youtube-response.min.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/YouTube.lpx |
 | iRingo WeatherKit β | 解锁 Apple 天气全部功能，修改空气质量/下一小时降水/天气/天气预警数据（VirgilClyne 等原版 dev 版，2026-12-06；脚本 iRingo-WeatherKit-request.dev.bundle.js、iRingo-WeatherKit-response.dev.bundle.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/iRingo.WeatherKit.dev.plugin |
+| Block HTTPDNS | 阻止常见的 HTTPDNS 服务器，防 app 绕过系统 DNS（VirgilClyne/GetSomeFries 原版，无脚本） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/HTTPDNS.Block.plugin |
 
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
