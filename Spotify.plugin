@@ -1,13 +1,14 @@
 #!name=Spotify Premium
-#!desc=会员配置、首页与播放页去广告；更新时间：2026-12-16 02:40:09
+#!desc=会员配置、首页与播放页去广告；更新时间：2026-12-16 22:38:53
 #!icon=https://raw.githubusercontent.com/YuTalk/tool/main/icon/QureColor/Spotify.png
 #!tag=Spotify
-#!date=2026-12-15
+#!date=2026-12-16
 
 # 对照：仓库 QX 版、Stash 版
 # 注意：
 # 3. 脚本链接沿用 Stash 版带 ?v= 参数的版本，未改脚本本身
-# 4. Loon 3.5.1 起有新版 Script/Rewrite 语法，本文件用旧版语法（legacy），兼容性更好
+# 4. 隐藏开关用 Loon 3.5.1 起的新版条件重写语法，需 Loon 3.5.1 以上
+
 
 [Rule]
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
@@ -25,15 +26,18 @@ DOMAIN,redirect.spotify.net,REJECT
 [Rewrite]
 ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ header-del if-none-match
 ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/pendragon reject-dict
-^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/pam-view-service\/ reject
-^https:\/\/.*37i9dQZF1EYkqdzj48dyYq reject
+request if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/watch-feed-entrypoints\/v\d+\/discovery-from-seed/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/pam-view-service\// then reject_dict(200)
+request if ${url} ~= /37i9dQZF1EYkqdzj48dyYq/ then reject_dict(200)
 ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/gabo-receiver-service reject-200
 
 [Script]
-http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-home.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-home
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/spotify-home-hide.js") with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify首页去广告"
 http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-search.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-search
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/Spotify-proto.js, requires-body=true, binary-body-mode=true, timeout=5, tag=spotify-proto
+
+http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v1\/scroll\/spotify:track:[A-Za-z0-9]{22} script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/spotify-scroll-ad.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify播放页去广告
 
 [Mitm]
 hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
