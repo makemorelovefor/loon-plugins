@@ -1,0 +1,44 @@
+#!name=百度网盘
+#!desc=去开屏广告、启动弹窗、首页信息流、热搜、短剧、游戏广告与活动推广（墨鱼 ddgksf2013 脚本 V1.0.5，脚本自托管）
+#!author=ddgksf2013
+#!homepage=https://t.me/ddgksf2021
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/BaiduNetDisk.png
+#!tag=去广告
+#!date=2026-12-18
+#############################################
+# 来源：墨鱼 ddgksf2013 百度网盘去广告脚本 https://ddgksf2013.top/scripts/bdpan.ads.js
+# 改动：按脚本头部 [rewrite_local] 规则转成 Loon 插件格式，脚本 bdpan.ads.js 自托管（与上游字节一致）；其余规则与上游一致。
+
+[Rewrite]
+# 推广
+^https?:\/\/pan\.baidu\.com\/api\/getconfig reject-dict
+# 启动弹窗
+^https?:\/\/.*baidu\.com\/rest\/.*\/membership\/(proxy\/)?guide reject-200
+# 设置信息流
+^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list reject-200
+# 通用广告
+^https?:\/\/pan\.baidu\.com\/rest\/.*\/pcs\/ad reject-200
+# 活动推广
+^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry reject-200
+# 热搜
+^https:\/\/pan\.baidu\.com\/feed\/hotlist reject-200
+# 活动推广
+^https?:\/\/.*zhangyuyidong\.cn\/api\/zysdk reject-200
+# 开屏广告
+^https?:\/\/pan\.baidu\.com\/api\/getsyscfg reject-dict
+# 搜索填词
+^https:\/\/pan\.baidu\.com\/queryintent\/queryhint reject-200
+# 金币乐园
+^https:\/\/pan\.baidu\.com\/coins\/center\/notice reject-200
+# 我的页面
+^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist response-body-json-jq '.result.list=[]'
+# 短剧
+^https:\/\/pan\.baidu\.com\/recommend\/shortseries\/list reject-dict
+
+[Script]
+http-response ^https?:\/\/afd\.baidu\.com\/afd\/entry script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/bdpan.ads.js, requires-body=true, timeout=30, tag=百度网盘广告推广
+http-response ^https:\/\/pan\.baidu\.com\/rest\/.*\/membership\/user\?method=gamecenter script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/bdpan.ads.js, requires-body=true, timeout=30, tag=百度网盘游戏广告
+http-response ^https:\/\/pan\.baidu\.com\/feed\/cardinfos script-path=https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/bdpan.ads.js, requires-body=true, timeout=30, tag=百度网盘首页信息流
+
+[MITM]
+hostname = pan.baidu.com, afd.baidu.com

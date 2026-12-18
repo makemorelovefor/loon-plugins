@@ -25,4 +25,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 | YouTube | 去 YouTube App 广告（信息流/搜索/Shorts/播放器），可选后台播放、隐藏 Shorts、频道屏蔽、字幕翻译（devchristian1337 原版，脚本 youtube-request.min.js、youtube-response.min.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/YouTube.lpx |
 | iRingo WeatherKit β | 解锁 Apple 天气全部功能，修改空气质量/下一小时降水/天气/天气预警数据（VirgilClyne 等原版 dev 版，2026-12-06；脚本 iRingo-WeatherKit-request.dev.bundle.js、iRingo-WeatherKit-response.dev.bundle.js 自托管） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/iRingo.WeatherKit.dev.plugin |
 
+| 百度网盘 | 去开屏广告、启动弹窗、首页信息流、热搜、短剧、游戏广告与活动推广（墨鱼 ddgksf2013 脚本 V1.0.5，脚本 bdpan.ads.js 自托管，与上游字节一致） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/BaiduNetDisk.plugin |
+
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
