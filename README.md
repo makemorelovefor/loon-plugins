@@ -28,4 +28,6 @@ makemorelovefor 的自用 Loon 插件仓库，可直接远程订阅。
 
 | 节点检测刷新 | 定时检测指定节点，不通（直连正常）时经 Loon MCP 自动刷新对应订阅，适用于 IP4P 等端口动态变化的节点（chas0000 原版，脚本走上游；需在参数里填订阅名、节点名和 MCP Token） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/NodeCheckRefresh.lpx |
 
+| IP 检测工具箱 Pro | 聚合 CleanIP、CheckMyIP、cdnping、IPPure、Net.Coffee、ping123、IPFinal 七站检测节点出口 IP 纯净度，另有解锁能力、入口落地、分流检测（RikkaSaiko1 原版 v1.0.0，脚本走上游） | https://raw.githubusercontent.com/makemorelovefor/loon-plugins/main/ip-toolbox.lpx |
+
 在 Loon 里：插件 → 添加 → 粘贴订阅地址即可。
